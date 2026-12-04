@@ -15,6 +15,7 @@
 //! - `C`: cycle cursor style (`Block`, `Bar`, `Underline`)
 //! - `Q` / `Esc`: quit
 
+const _MISSING: &[u8] = include_bytes!("../assets/fonts/hack/Hack-Regular.ttf");
 use bevy::{
     app::AppExit,
     input::{
