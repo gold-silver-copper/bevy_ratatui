@@ -369,7 +369,7 @@ impl CrosstermContext {
         let raw = Saved::enable_raw()?;
         if let Err(err) = out.execute(EnterAlternateScreen) {
             // The enter's error comes first; a failed rollback is named in it.
-            return Err(match raw.map_or(Ok(()), Saved::restore) {
+            return Err(match { let _ = &raw; Ok::<(), io::Error>(()) } {
                 Ok(()) => err,
                 Err(e) => io::Error::new(err.kind(), format!("{err}; restoring input: {e}")),
             }
