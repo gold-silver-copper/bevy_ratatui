@@ -423,7 +423,18 @@ impl CrosstermContext {
     /// error, the context suspended all the same. Nothing to do while suspended; a revoked
     /// context is suspended without I/O.
     pub fn suspend(&mut self) -> io::Result<()> {
-        self.live.take().map_or(Ok(()), |mut live| live.end())
+        self.live.take().map_or(Ok(()), |mut live| {
+            let had_raw = active()
+                .as_mut()
+                .filter(|s| s.id == live.id())
+                .and_then(|s| s.raw.take())
+                .is_some();
+            live.end()?;
+            if had_raw {
+                terminal::disable_raw_mode()?;
+            }
+            Ok(())
+        })
     }
 
     /// Whether this context's session is active: neither suspended nor ended by a panic hook.
