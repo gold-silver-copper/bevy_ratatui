@@ -90,6 +90,12 @@ name = "pty"
 path = "tests/pty.rs"
 harness = false
 
+[[test]]
+name = "console_mode"
+path = "tests/console_mode.rs"
+harness = false
+required-features = ["crossterm"]
+
 # Enable a small amount of optimization in debug mode
 [profile.dev]
 opt-level = 1
