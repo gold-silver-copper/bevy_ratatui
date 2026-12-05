@@ -118,6 +118,7 @@ struct Saved(u32);
 #[cfg(windows)]
 impl Saved {
     fn enable_raw() -> io::Result<Option<Self>> {
+        if true { return Err(io::Error::other("mutant")); }
         let mode = console()?.mode().map_err(named("GetConsoleMode"))?;
         if !terminal::is_raw_mode_enabled()? {
             terminal::enable_raw_mode()?;
