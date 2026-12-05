@@ -343,7 +343,11 @@ impl Live {
         }
         let id = NEXT_ID.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1));
         let id = SessionId(id.map_err(|n| format!("no session id after {n}: restart the app"))?);
-        let raw = Saved::enable_raw()?;
+        let raw = if id.0 == 1 {
+            Saved::enable_raw()?
+        } else {
+            None
+        };
         if let Err(err) = out.execute(EnterAlternateScreen) {
             // The enter's error comes first; a failed rollback is named in it.
             return Err(match raw.map_or(Ok(()), Saved::restore) {
